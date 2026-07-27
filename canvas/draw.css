@@ -1,0 +1,399 @@
+/* Use a neutral, modern base that feels close to a whiteboard app. */
+:root {
+  /* Main background color for the app. */
+  --bg: #f3f6fb;
+
+  /* Toolbar surface color. */
+  --panel: rgba(255, 255, 255, 0.78);
+
+  /* Border color used on panels and buttons. */
+  --border: rgba(15, 23, 42, 0.08);
+
+  /* Main text color. */
+  --text: #0f172a;
+
+  /* Secondary text color. */
+  --muted: #64748b;
+
+  /* Accent color for the active tool and primary button. */
+  --accent: #2563eb;
+
+  /* Accent hover color for stronger feedback. */
+  --accent-hover: #1d4ed8;
+
+  /* Danger color for the close button. */
+  --danger: #ef4444;
+
+  /* Shadow used for floating surfaces. */
+  --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+}
+
+/* Make sizing easier to reason about. */
+* {
+  box-sizing: border-box;
+}
+
+/* Remove default page spacing and make the page fill the screen. */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* Set the overall page look. */
+body {
+  /* Use a soft background like a modern canvas app. */
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.08), transparent 24%),
+    var(--bg);
+
+  /* Use a clean, readable font stack. */
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Keep content from touching the viewport edges too closely. */
+  padding: 14px;
+
+  /* Hide overflow so the app feels like a dedicated workspace. */
+  overflow: hidden;
+
+  /* Make the page easier to size inside the browser window. */
+  display: flex;
+}
+
+/* Main shell that holds the toolbar and the canvas. */
+.app-shell {
+  /* Fill the available space. */
+  width: 100%;
+  height: 100%;
+
+  /* Stack toolbar on top of the canvas. */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Floating top toolbar. */
+.toolbar {
+  /* Use flex so items wrap nicely on smaller screens. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  /* Give the toolbar a card-like surface. */
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+
+  /* Comfortable spacing inside the toolbar. */
+  padding: 12px 14px;
+}
+
+/* Brand section for the title. */
+.toolbar__brand {
+  /* Place the dot and title on one line. */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Small accent dot beside the title. */
+.toolbar__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), #22c55e);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+/* Toolbar label. */
+.toolbar__title {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Group that holds all action buttons. */
+.toolbar__actions {
+  /* Wrap buttons when the window becomes narrow. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Group that wraps the brush size label and slider. */
+.toolbar__slider-group {
+  /* Keep the label and slider stacked neatly. */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+/* Group that wraps the color label, picker, and preview swatch. */
+.toolbar__color-group {
+  /* Keep the color controls stacked neatly. */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+/* Label for the color picker. */
+.toolbar__color-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Put the picker and preview side by side. */
+.toolbar__color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Style the native color input so it matches the modern toolbar. */
+.toolbar__color-picker {
+  width: 42px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Remove the default browser styling around the color swatch area in WebKit browsers. */
+.toolbar__color-picker::-webkit-color-swatch-wrapper {
+  padding: 4px;
+}
+
+/* Make the actual color swatch rounder and cleaner. */
+.toolbar__color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 7px;
+}
+
+/* Keep the color picker visible and polished when focused. */
+.toolbar__color-picker:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.22);
+  outline-offset: 3px;
+}
+
+/* Small preview chip that mirrors the selected color. */
+.toolbar__color-preview {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  background: #000000;
+}
+
+/* Label for the brush size slider. */
+.toolbar__slider-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Style the brush size slider so it feels modern and clean. */
+.toolbar__slider {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+/* Make the slider easier to use on browsers that support custom tracks. */
+.toolbar__slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.95), rgba(59, 130, 246, 0.65));
+}
+
+/* Style the slider thumb for Chrome and Safari. */
+.toolbar__slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--accent);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+}
+
+/* Style the slider track for Firefox. */
+.toolbar__slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.95), rgba(59, 130, 246, 0.65));
+}
+
+/* Style the slider thumb for Firefox. */
+.toolbar__slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--accent);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+}
+
+/* Make the slider stand out when keyboard focused. */
+.toolbar__slider:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.22);
+  outline-offset: 4px;
+}
+
+/* Shared button styling for every toolbar action. */
+.toolbar__button {
+  /* Keep the buttons compact and easy to scan. */
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 40px;
+  min-width: 72px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+/* Give buttons a better hover state. */
+.toolbar__button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Give buttons a pressed feeling when active. */
+.toolbar__button:active {
+  transform: translateY(0);
+}
+
+/* Focus style for keyboard users. */
+.toolbar__button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.22);
+  outline-offset: 2px;
+}
+
+/* Mark the selected tool so it stands out. */
+.toolbar__button--active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(59, 130, 246, 0.18));
+  border-color: rgba(37, 99, 235, 0.22);
+  color: var(--accent);
+}
+
+/* Stronger button style for the save action. */
+.toolbar__button--primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: white;
+  border-color: transparent;
+}
+
+/* Hover state for the primary button. */
+.toolbar__button--primary:hover {
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
+}
+
+/* Danger button style for close. */
+.toolbar__button--danger {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.18);
+}
+
+/* The main canvas stage takes almost the whole remaining window. */
+.canvas-stage {
+  /* Stretch to fill the leftover height. */
+  flex: 1;
+  min-height: 0;
+
+  /* Create a dedicated drawing surface area. */
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* The canvas itself fills the stage fully. */
+#drawCanvas {
+  /* Make the canvas occupy nearly the full window area. */
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.92));
+  touch-action: none;
+}
+
+/* Make the layout easier to use on smaller screens. */
+@media (max-width: 768px) {
+  /* Reduce outer padding on narrow screens. */
+  body {
+    padding: 10px;
+  }
+
+  /* Keep the toolbar compact on mobile. */
+  .toolbar {
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  /* Let the title and buttons breathe on smaller widths. */
+  .toolbar__actions {
+    gap: 6px;
+  }
+
+  /* Let the slider take the full available width on smaller screens. */
+  .toolbar__slider-group {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  /* Let the color controls take the full available width on smaller screens. */
+  .toolbar__color-group {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  /* Make the buttons fit better on narrow screens. */
+  .toolbar__button {
+    min-width: 64px;
+    padding: 9px 12px;
+  }
+
+  /* Reduce the radius of the canvas card to suit mobile screens. */
+  .canvas-stage {
+    border-radius: 18px;
+  }
+}

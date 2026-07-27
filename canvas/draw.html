@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Make the page scale nicely on mobile and desktop. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colab Draw</title>
+    <link rel="stylesheet" href="draw.css" />
+  </head>
+  <body>
+    <!-- Main app wrapper for the full-screen drawing UI. -->
+    <div class="app-shell">
+      <!-- Top toolbar with the main actions. -->
+      <header class="toolbar" aria-label="Drawing toolbar">
+        <!-- Brand area for the tool title. -->
+        <div class="toolbar__brand">
+          <span class="toolbar__dot"></span>
+          <span class="toolbar__title">Toolbar</span>
+        </div>
+
+        <!-- Action buttons for the drawing workflow. -->
+        <div class="toolbar__actions">
+          <button class="toolbar__button toolbar__button--active" type="button" aria-label="Pen tool">Pen</button>
+          <button class="toolbar__button" type="button" aria-label="Eraser tool">Eraser</button>
+          <button class="toolbar__button" type="button" aria-label="Undo last action">Undo</button>
+          <button class="toolbar__button" type="button" aria-label="Redo last action">Redo</button>
+          <!-- Brush size control that updates the pen and eraser widths. -->
+          <div class="toolbar__slider-group">
+            <label class="toolbar__slider-label" for="brushSizeSlider">Brush Size: <span id="brushSizeValue">2px</span></label>
+            <input
+              id="brushSizeSlider"
+              class="toolbar__slider"
+              type="range"
+              min="1"
+              max="50"
+              value="2"
+              aria-label="Brush size"
+            />
+          </div>
+          <!-- Color control that updates the Pen tool color only. -->
+          <div class="toolbar__color-group">
+            <label class="toolbar__color-label" for="colorPicker">
+              Color: <span id="colorValue">#000000</span>
+            </label>
+            <div class="toolbar__color-row">
+              <input
+                id="colorPicker"
+                class="toolbar__color-picker"
+                type="color"
+                value="#000000"
+                aria-label="Pick drawing color"
+              />
+              <span id="colorPreview" class="toolbar__color-preview" aria-hidden="true"></span>
+            </div>
+          </div>
+          <button class="toolbar__button toolbar__button--primary" type="button" aria-label="Save drawing">Save</button>
+          <button class="toolbar__button toolbar__button--danger" type="button" aria-label="Close drawing window">Close</button>
+        </div>
+      </header>
+
+      <!-- Large canvas area that takes almost the entire window. -->
+      <main class="canvas-stage">
+        <!-- The drawing surface used by the script. -->
+        <canvas id="drawCanvas" aria-label="Drawing canvas"></canvas>
+      </main>
+    </div>
+
+    <!-- Load the main drawing controller as an ES module. -->
+    <script type="module" src="draw.js"></script>
+  </body>
+</html>
